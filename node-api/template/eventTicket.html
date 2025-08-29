@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Booking Confirmed</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        width: 100%;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+
+      .header i {
+        font-size: 70px;
+        margin-bottom: 15px;
+        color: #fff;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .booking-info {
+        background: #f9f9f9;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 25px;
+      }
+
+      .booking-info h2 {
+        color: #2575fc;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .info-label {
+        color: #666;
+        font-weight: 500;
+      }
+
+      .info-value {
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .ticket-details {
+        background: #eef5ff;
+        border-left: 5px solid #2575fc;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+      }
+
+      .ticket-details h2 {
+        color: #2575fc;
+        margin-bottom: 15px;
+      }
+
+      .ticket {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .ticket-type {
+        flex: 1;
+        min-width: 200px;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .ticket-type h3 {
+        color: #2575fc;
+        margin-bottom: 10px;
+      }
+
+      .qr-code {
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .qr-code img {
+        max-width: 150px;
+        border: 1px solid #ddd;
+        padding: 10px;
+        background: white;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        text-align: center;
+        min-width: 180px;
+      }
+
+      .btn-primary {
+        background: #2575fc;
+        color: white;
+        border: none;
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: #2575fc;
+        border: 2px solid #2575fc;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-primary:hover {
+        background: #0d5fd3;
+      }
+
+      .btn-outline:hover {
+        background: #eef5ff;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        font-size: 14px;
+        border-top: 1px solid #eee;
+      }
+
+      @media (max-width: 600px) {
+        .info-row {
+          flex-direction: column;
+          margin-bottom: 15px;
+        }
+
+        .info-value {
+          text-align: left;
+        }
+
+        .actions {
+          flex-direction: column;
+        }
+
+        .header h1 {
+          font-size: 28px;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <i class="fas fa-ticket-alt"></i>
+        <h1>Event Booking Confirmed!</h1>
+        <p>Your ticket has been successfully booked. See you at the event!</p>
+      </div>
+
+      <div class="content">
+        <div class="booking-info">
+          <h2>Booking Details</h2>
+          <div class="info-row">
+            <span class="info-label">Booking Reference:</span>
+            <span class="info-value">#EVT20231015XYZ</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Event Name:</span>
+            <span class="info-value">Tech Innovation Summit 2023</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Date & Time:</span>
+            <span class="info-value">October 25, 2023 at 9:00 AM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Venue:</span>
+            <span class="info-value">Convention Center, Downtown</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Booked By:</span>
+            <span class="info-value">John Smith (john@example.com)</span>
+          </div>
+        </div>
+
+        <div class="ticket-details">
+          <h2>Your Ticket</h2>
+          <div class="ticket">
+            <div class="ticket-type">
+              <h3>General Admission</h3>
+              <p><strong>Quantity:</strong> 2 tickets</p>
+              <p><strong>Seat:</strong> General seating</p>
+            </div>
+            <div class="ticket-type">
+              <h3>Additional Info</h3>
+              <p><strong>Duration:</strong> 5 hours</p>
+              <p><strong>Includes:</strong> Refreshments & Swag</p>
+            </div>
+          </div>
+
+          <div class="qr-code">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=EVT20231015XYZ"
+              alt="QR Code"
+            />
+            <p>Scan this QR code at the entrance</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary">
+            <i class="fas fa-download"></i> Download Ticket
+          </button>
+          <button class="btn btn-primary">
+            <i class="fas fa-calendar-plus"></i> Add to Calendar
+          </button>
+          <button class="btn btn-outline">
+            <i class="fas fa-share-alt"></i> Share with Friends
+          </button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>
+          Need help? <a href="#">Contact our support team</a> | © 2023
+          EventBooker
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Simple animation for the ticket confirmation
+      document.addEventListener("DOMContentLoaded", function () {
+        const headerIcon = document.querySelector(".header i");
+        headerIcon.style.opacity = 0;
+        headerIcon.style.transform = "translateY(-20px)";
+
+        setTimeout(() => {
+          headerIcon.style.transition =
+            "opacity 0.5s ease, transform 0.5s ease";
+          headerIcon.style.opacity = 1;
+          headerIcon.style.transform = "translateY(0)";
+        }, 300);
+
+        // Add click handlers for buttons
+        document.querySelectorAll(".btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            alert("Functionality would be implemented here!");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+node-api/.gitignore
+Eventhub-admin/.gitignore
+.vscode
+.idea

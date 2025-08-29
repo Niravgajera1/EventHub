@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Not Approved - EventHub</title>
+    <style>
+      /* Reset styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f8fafc;
+        padding: 30px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 580px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .header {
+        background: linear-gradient(135deg, #e11d48, #f43f5e);
+        padding: 45px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .header-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+        color: white;
+        text-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+      }
+
+      .header h1 {
+        color: white;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .content {
+        padding: 45px 40px;
+        color: #334155;
+        line-height: 1.7;
+      }
+
+      .greeting {
+        font-size: 20px;
+        margin-bottom: 25px;
+        color: #0f172a;
+      }
+
+      .message {
+        margin-bottom: 35px;
+        font-size: 17px;
+      }
+
+      .highlight-box {
+        background: linear-gradient(to right, #fef2f2, #fee2e2);
+        border-radius: 12px;
+        padding: 30px;
+        margin: 35px 0;
+        text-align: center;
+        border: 1px dashed #fecaca;
+      }
+
+      .highlight-text {
+        font-size: 24px;
+        font-weight: 700;
+        color: #e11d48;
+        margin-bottom: 15px;
+      }
+
+      .subtext {
+        font-size: 18px;
+        color: #475569;
+        max-width: 450px;
+        margin: 0 auto;
+      }
+
+      .cta-container {
+        text-align: center;
+        margin: 40px 0 30px;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(to right, #e11d48, #f43f5e);
+        color: white !important;
+        text-decoration: none;
+        padding: 16px 50px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 6px 20px rgba(225, 29, 72, 0.25);
+        transition: all 0.3s ease;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(225, 29, 72, 0.35);
+      }
+
+      .next-steps {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 35px 0;
+        border-left: 4px solid #e11d48;
+      }
+
+      .next-steps h3 {
+        color: #e11d48;
+        margin-bottom: 18px;
+        font-size: 20px;
+      }
+
+      .steps-list {
+        padding-left: 25px;
+      }
+
+      .steps-list li {
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+
+      .support {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 17px;
+        color: #475569;
+      }
+
+      .highlight {
+        font-weight: 600;
+        color: #e11d48;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 30px;
+        color: #64748b;
+        font-size: 15px;
+        border-top: 1px solid #e2e8f0;
+        background: #f8fafc;
+      }
+
+      .footer-links {
+        margin: 18px 0;
+      }
+
+      .footer-links a {
+        color: #e11d48;
+        text-decoration: none;
+        margin: 0 15px;
+        transition: color 0.2s;
+      }
+
+      .footer-links a:hover {
+        color: #be123c;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          border-radius: 12px;
+          margin: 0 15px;
+        }
+
+        .header {
+          padding: 35px 15px;
+        }
+
+        .header h1 {
+          font-size: 26px;
+        }
+
+        .header-icon {
+          font-size: 54px;
+        }
+
+        .content {
+          padding: 35px 25px;
+        }
+
+        .highlight-box {
+          padding: 25px 15px;
+        }
+
+        .highlight-text {
+          font-size: 22px;
+        }
+
+        .subtext {
+          font-size: 16px;
+        }
+
+        .cta-button {
+          padding: 14px 35px;
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Your Event Requires Changes</h1>
+      </div>
+
+      <div class="content">
+        <div class="greeting">Hello {{first_name}} {{last_name}},</div>
+
+        <div class="message">
+          <p>
+            After reviewing your event "{{event_name}}", we've determined that
+            it doesn't currently meet our platform guidelines.
+          </p>
+          <p>
+            Don't worry - you can make the necessary changes and resubmit your
+            event for approval.
+          </p>
+        </div>
+
+        <div class="highlight-box">
+          <div class="highlight-text">Modifications Needed</div>
+          <div class="subtext">
+            Please review the reasons below and update your event details
+          </div>
+        </div>
+
+        <div class="next-steps">
+          <h3>Reasons for Rejection</h3>
+          <ul class="steps-list">
+            <li>{{Reason}}</li>
+          </ul>
+        </div>
+
+        <div class="support">
+          <p>
+            Need clarification on our guidelines? Visit our
+            <a href="{{guidelines_link}}" class="highlight">Event Guidelines</a>
+            or contact our support team.
+          </p>
+          <p style="margin-top: 25px">
+            Best regards,<br />
+            The EventHub Team
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>© 2023 EventHub. All rights reserved.</p>
+        <p style="margin-top: 18px">
+          This is an automated message. Please do not reply directly to this
+          email.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
